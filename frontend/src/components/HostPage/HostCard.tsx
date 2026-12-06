@@ -40,7 +40,7 @@ function HostCard(_props: any) {
 
   return (
     <div class="card border-primary">
-      <div class="card-header">Host</div>
+      <div class="card-header">{t("Host")}</div>
       <div class="card-body table-responsive">
         <table class="table table-striped table-hover">
           <tbody>
@@ -79,7 +79,7 @@ function HostCard(_props: any) {
           </tr>
           <tr>
             <td>{t("Date")}</td>
-            <td>{formatDate(_props.host.Date)}</td>
+            <td><bdi dir="ltr">{formatDate(_props.host.Date)}</bdi></td>
           </tr>
           <tr>
             <td>{t("Known")}</td>

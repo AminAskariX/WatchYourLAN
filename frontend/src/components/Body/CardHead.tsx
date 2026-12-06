@@ -34,7 +34,7 @@ function CardHead() {
         </div>
       </div>
       <div class="col-md mt-1 mb-1">
-        <div class="d-flex justify-content-between">
+        <div class="d-flex justify-content-between wyl-control-row">
         <Search></Search>
         <Show
           when={editNames()}

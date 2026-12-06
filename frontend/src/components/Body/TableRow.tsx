@@ -56,7 +56,7 @@ function TableRow(_props: any) {
       <td><a href={"http://" + _props.host.IP} target="_blank" rel="noopener noreferrer" dir="ltr">{_props.host.IP}</a></td>
       <td><bdi dir="ltr">{_props.host.Mac}</bdi></td>
       <td title={_props.host.Hw}>{_props.host.Hw.slice(0,12)+".."}</td>
-      <td>{formatDate(_props.host.Date)}</td>
+      <td><bdi dir="ltr">{formatDate(_props.host.Date)}</bdi></td>
       <td>
         <div class="form-check form-switch">
           <input class="form-check-input" type="checkbox" checked={known}

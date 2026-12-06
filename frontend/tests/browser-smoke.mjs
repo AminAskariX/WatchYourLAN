@@ -10,6 +10,8 @@ const config = {Host:'127.0.0.1',Port:'8840',Theme:'sand',Color:'dark',NodePath:
 const browser = await chromium.launch({headless:true});
 const page = await browser.newPage({viewport:{width:1440,height:900}});
 const errors = [];
+// Deliberately test the local fallback without CDN resources.
+await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
 page.on('pageerror', e => errors.push(e.message));
 // All API data is synthetic; no scan, WOL or mutation is sent to any network.
 await page.route('**/api/**', async route => {
@@ -29,8 +31,12 @@ try {
   await page.getByText('۱۴۰۵/۰۹/۱۵', {exact:false}).first().waitFor();
   await page.getByText('192.0.2.10',{exact:true}).first().waitFor();
   assert.equal(await page.locator('a[dir="ltr"]').first().innerText(),'192.0.2.10');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.wyl-nav')).display === 'flex');
+  assert.equal(await page.locator('.wyl-brand img').evaluate(img => img.complete && img.naturalWidth > 0), true);
   await page.screenshot({path:output+'/home-fa.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.locator('.wyl-nav').evaluate(nav => nav.getBoundingClientRect().height <= 100), 'Mobile header too tall');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+2), 'Mobile viewport overflows');
   await page.screenshot({path:output+'/mobile-fa.png',fullPage:true});
   await page.locator('#wyl-language').selectOption('en');
   await direction('en','ltr');
@@ -43,6 +49,7 @@ try {
   await page.screenshot({path:output+'/config-fa.png',fullPage:true});
   await page.goto(url+'/host/1');
   await page.getByText('اسکن پورت',{exact:true}).waitFor();
+  await page.getByText('میزبان',{exact:true}).first().waitFor();
   await page.getByText('192.0.2.10',{exact:true}).waitFor();
   await page.screenshot({path:output+'/host-fa.png',fullPage:true});
   assert.deepEqual(errors,[]);
