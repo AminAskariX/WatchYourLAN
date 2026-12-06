@@ -10,6 +10,7 @@
 ![Language](https://img.shields.io/badge/Language-fa%20%2F%20en-0F766E)
 ![Calendar](https://img.shields.io/badge/Calendar-Solar%20Hijri-0F766E)
 ![Status](https://img.shields.io/badge/Status-Beta-EA580C)
+[![Preview](https://img.shields.io/badge/Preview-v0.1.0--fa.1-0F766E)](RELEASE_FA.md)
 [![Persian CI](https://github.com/AminAskariX/WatchYourLAN/actions/workflows/persian-ci.yml/badge.svg?branch=fa-ir)](https://github.com/AminAskariX/WatchYourLAN/actions/workflows/persian-ci.yml)
 
 [English](README_EN.md) · [پروژه اصلی](https://github.com/aceberg/WatchYourLAN) · [راهنمای فارسی](GUIDE_FA.md)
@@ -21,7 +22,7 @@
 WatchYourLAN ابزار سبک و متن‌باز شناسایی و پایش دستگاه‌های شبکه محلی با رابط وب است. نسخه فارسی مستقل از پروژه اصلی توسعه یافته و رابط SolidJS، تقویم و مستندات را بومی می‌کند؛ منطق Go، داده‌ها، پروتکل‌ها و نام متغیرهای تنظیمات حفظ شده‌اند.
 
 > [!NOTE]
-> نسخه فعلی Beta است. ۹۳ عبارت رابط در واژه‌نامه فارسی و انگلیسی تعریف شده‌اند. راست‌چین اولیه و آزمون تقویم اضافه شده‌اند؛ آزمون مرورگر با داده مصنوعی به CI اضافه شده است؛ بازبینی بصری انسانی همه پوسته‌ها و آزمون اسکن واقعی شبکه هنوز لازم است. تصویر زیر متعلق به پروژه اصلی است، نه تصویر تأییدشده نسخه فارسی.
+> نسخه فعلی Beta است. ۹۳ عبارت رابط در واژه‌نامه فارسی و انگلیسی تعریف شده‌اند. راست‌چین اولیه و آزمون تقویم اضافه شده‌اند؛ [آزمون مرورگر با داده مصنوعی موفق بوده است](https://github.com/AminAskariX/WatchYourLAN/actions/runs/47678306765)؛ بازبینی بصری انسانی همه پوسته‌ها و آزمون اسکن واقعی شبکه هنوز لازم است. تصویر زیر متعلق به پروژه اصلی است، نه تصویر تأییدشده نسخه فارسی.
 
 ![نمای اصلی WatchYourLAN](assets/Screenshot_1.png)
 
@@ -98,6 +99,7 @@ CGO_ENABLED=0 go build -o WatchYourLAN ./cmd/WatchYourLAN
 - [راهنمای نصب، امنیت و تنظیمات](GUIDE_FA.md)
 - [پرسش‌های متداول فارسی](FAQ_FA.md)
 - [تاریخچه تغییرات فارسی](CHANGELOG_FA.md)
+- [یادداشت پیش‌انتشار](RELEASE_FA.md) · [Releases](https://github.com/AminAskariX/WatchYourLAN/releases)
 - [API رسمی](docs/API.md) و [VLAN / ARP](docs/VLAN_ARP_SCAN.md) — انگلیسی
 
 ## 🤝 مشارکت و حقوق نشر

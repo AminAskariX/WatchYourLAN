@@ -65,3 +65,31 @@ jobs:
           name: watchyourlan-fa-browser
           path: frontend/screenshots
           if-no-files-found: ignore
+
+  publish-persian-preview:
+    name: Publish Persian source prerelease
+    needs: verify
+    if: github.repository == 'AminAskariX/WatchYourLAN' && github.ref == 'refs/heads/fa-ir' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch exact verified source
+        run: |
+          set -eu
+          git init .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Publish preview once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v0.1.0-fa.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Preview already published; no changes made."
+          else
+            gh release create v0.1.0-fa.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --prerelease --title "WatchYourLAN فارسی | v0.1.0-fa.1" --notes-file RELEASE_FA.md
+          fi
