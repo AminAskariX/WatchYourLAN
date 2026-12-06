@@ -1,0 +1,10 @@
+.git
+.github
+frontend/node_modules
+frontend/dist
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/scan.db
+**/config_v2.yaml

@@ -1,0 +1,18 @@
+services:
+  wyl:
+    build: .
+    image: watchyourlan-fa:local
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - wyl-fa-data:/data/WatchYourLAN
+    environment:
+      TZ: "${TZ:-Asia/Tehran}"
+      IFACES: "${IFACES:?Set your authorized local network interface}"
+      HOST: "${HOST:-127.0.0.1}"
+      PORT: "${PORT:-8840}"
+      COLOR: "${COLOR:-dark}"
+      THEME: "${THEME:-sand}"
+
+volumes:
+  wyl-fa-data:

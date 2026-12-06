@@ -1,0 +1,51 @@
+name: Persian CI
+
+on:
+  push:
+    branches: [fa-ir]
+  pull_request:
+    branches: [fa-ir]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Fetch exact public source
+        run: |
+          set -eu
+          git init .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test and compile frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit
+          node --experimental-strip-types --test tests/*.test.mjs
+          make all
+          test -s ../backend/internal/web/public/assets/index.js
+          grep -q 'خانه' ../backend/internal/web/public/assets/index.js
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Test and compile Go with embedded Persian frontend
+        working-directory: backend
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go test ./...
+          go build -o /tmp/WatchYourLAN ./cmd/WatchYourLAN
+      - name: Build local Docker image
+        run: docker build -t watchyourlan-fa:ci .

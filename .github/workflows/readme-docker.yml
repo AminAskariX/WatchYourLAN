@@ -12,6 +12,7 @@ env:
 
 jobs:
   build:
+    if: github.repository == 'aceberg/WatchYourLAN'
     runs-on: ubuntu-latest
 
     steps:

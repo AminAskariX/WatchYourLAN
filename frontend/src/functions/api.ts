@@ -1,4 +1,5 @@
-export const apiPath = 'http://0.0.0.0:8840';
+// Development may use an explicit backend URL; production stays same-origin.
+export const apiPath = import.meta.env.DEV ? (import.meta.env.VITE_API_URL || 'http://localhost:8840') : '';
 
 export const apiGetAllHosts = async () => {
   const url = apiPath+'/api/all';
