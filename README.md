@@ -1,223 +1,105 @@
-<h1><a href="https://github.com/aceberg/WatchYourLAN">
-    <img src="https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/logo.png" width="20" />
-</a>WatchYourLAN</h1>
-<br/>
+<div align="center">
 
-[![Docker](https://github.com/aceberg/WatchYourLAN/actions/workflows/main-docker-all.yml/badge.svg)](https://github.com/aceberg/WatchYourLAN/actions/workflows/main-docker-all.yml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/aceberg/WatchYourLAN)](https://goreportcard.com/report/github.com/aceberg/WatchYourLAN)
-[![Docker Image Size (latest semver)](https://img.shields.io/docker/image-size/aceberg/watchyourlan)](https://hub.docker.com/r/aceberg/watchyourlan)
-[![GitHub Discussions](https://img.shields.io/github/discussions/aceberg/WatchYourLAN)](https://github.com/aceberg/WatchYourLAN/discussions)   
+<img src="assets/logo.png" width="72" alt="WatchYourLAN">
 
-<a href="https://trendshift.io/repositories/11642" target="_blank"><img src="https://trendshift.io/api/badge/repositories/11642" alt="aceberg%2FWatchYourLAN | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+# WatchYourLAN فارسی
 
-Lightweight network IP scanner with web GUI. Features:
-- Send notification when new host is found
-- Monitor hosts online/offline history
-- Keep a list of all hosts in the network
-- Send data to `InfluxDB2` or `Prometheus` to make a `Grafana` dashboard 
+**دستگاه‌های شبکه‌ات را بشناس؛ تاریخچه اتصال را یکجا ببین.**
 
-> [!IMPORTANT]   
-> Please, consider making a [donation](https://github.com/aceberg#donate). Even $10 will make a difference to me.
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+![Language](https://img.shields.io/badge/Language-fa%20%2F%20en-0F766E)
+![Calendar](https://img.shields.io/badge/Calendar-Solar%20Hijri-0F766E)
+![Status](https://img.shields.io/badge/Status-Beta-EA580C)
+[![Persian CI](https://github.com/AminAskariX/WatchYourLAN/actions/workflows/persian-ci.yml/badge.svg?branch=fa-ir)](https://github.com/AminAskariX/WatchYourLAN/actions/workflows/persian-ci.yml)
 
-![Screenshot_1](https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/Screenshot_1.png)  
+[English](README_EN.md) · [پروژه اصلی](https://github.com/aceberg/WatchYourLAN) · [راهنمای فارسی](GUIDE_FA.md)
 
-## More screenshots
+</div>
 
-<details>
-  <summary>Expand</summary>
+## 👋 معرفی
 
-![Screenshot_5](https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/Screenshot_5.png)   
-![Screenshot_2](https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/Screenshot_2.png)   
-![Screenshot_3](https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/Screenshot_3.png)   
-![Screenshot_4](https://raw.githubusercontent.com/aceberg/WatchYourLAN/main/assets/Screenshot_4.png) 
-</details> 
+WatchYourLAN ابزار سبک و متن‌باز شناسایی و پایش دستگاه‌های شبکه محلی با رابط وب است. نسخه فارسی مستقل از پروژه اصلی توسعه یافته و رابط SolidJS، تقویم و مستندات را بومی می‌کند؛ منطق Go، داده‌ها، پروتکل‌ها و نام متغیرهای تنظیمات حفظ شده‌اند.
 
-## Quick start
+> [!NOTE]
+> نسخه فعلی Beta است. ۹۳ عبارت رابط در واژه‌نامه فارسی و انگلیسی تعریف شده‌اند. راست‌چین اولیه و آزمون تقویم اضافه شده‌اند؛ بازبینی بصری همه پوسته‌ها و آزمون اسکن واقعی شبکه هنوز لازم است. تصویر زیر متعلق به پروژه اصلی است، نه تصویر تأییدشده نسخه فارسی.
 
-<details>
-  <summary>Expand</summary>
+![نمای اصلی WatchYourLAN](assets/Screenshot_1.png)
 
-Replace `$YOURTIMEZONE` with correct time zone and `$YOURIFACE` with network interface you want to scan. Network mode must be `host`. Set `$DOCKERDATAPATH` for container to save data:
+## 🚀 امکانات
 
-```sh
-docker run --name wyl \
-	-e "IFACES=$YOURIFACE" \
-	-e "TZ=$YOURTIMEZONE" \
-	--network="host" \
-	-v $DOCKERDATAPATH/wyl:/data/WatchYourLAN \
-    aceberg/watchyourlan
-```
-Web GUI should be at http://localhost:8840
+| ابزار | کاربرد |
+| --- | --- |
+| 🖥️ دستگاه‌ها | فهرست دستگاه‌ها، نام، IP، MAC، سازنده و وضعیت اتصال |
+| 📅 تاریخچه شمسی | نمایش آخرین مشاهده و تاریخچه حضور با تقویم جلالی |
+| 🔎 جست‌وجو و فیلتر | فیلتر رابط شبکه، شناخته‌شده بودن و وضعیت اتصال |
+| 🔔 اعلان | اطلاع‌رسانی دستگاه جدید با Shoutrrr |
+| 📊 یکپارچه‌سازی | InfluxDB2 و Prometheus برای نمایش داده در Grafana |
+| 🌐 زبان | فارسی پیش‌فرض، انگلیسی اختیاری، حفظ IP و MAC به صورت LTR |
+| 🎨 پوسته | حفظ پوسته‌های upstream و سازگاری اولیه RTL |
 
-</details> 
+## 🐋 نصب محلی با Docker
 
-## Auth
+این دستورها تصویر فارسی را از همین شاخه می‌سازند؛ تصویر رسمی upstream حاوی فارسی‌سازی نیست.
 
-<details>
-  <summary>Expand</summary>
-
-**WatchYourLAN** does not have built-in auth option. But you can use it with SSO tools like Authelia, or my simple auth app [ForAuth](https://github.com/aceberg/ForAuth).   
-Here is an example [docker-compose-auth.yml](https://github.com/aceberg/WatchYourLAN/blob/main/docker-compose-auth.yml).
-
-> :warning:  **WARNING!**   
-> Please, don't forget that WYL needs `host` network mode to work. So, WYL port will be exposed in this setup. You need to limit access to it with firewall or other measures.   
-
-</details> 
-
-## Install on Linux
-
-<details>
-  <summary>Expand</summary>
-
-All binary packages can be found in [latest](https://github.com/aceberg/WatchYourLAN/releases/latest) release. There are `.deb`, `.rpm`, `.apk` (Alpine Linux) and `.tar.gz` files.   
-
-Supported architectures: `amd64`, `i386`, `arm_v5`, `arm_v6`, `arm_v7`, `arm64`.   
-Dependencies: `arp-scan`, `tzdata`.
-
-For `amd64` there is a `deb` repo [available](https://github.com/aceberg/ppa)
-
-</details> 
-
-## Config
-<details>
-  <summary>Expand</summary>
-
-Configuration can be done through config file, GUI or environment variables. Variable names is `config_v2.yaml` file are the same, but in lowcase.
-
-### Basic config
-| Variable  | Description | Default |
-| --------  | ----------- | ------- |
-| TZ | Set your timezone for correct time | |
-| HOST | Listen address | 0.0.0.0 |
-| PORT   | Port for web GUI | 8840 |
-| THEME | Any theme name from https://bootswatch.com in lowcase or [additional](https://github.com/aceberg/aceberg-bootswatch-fork) | sand |
-| COLOR | Background color: light or dark | dark |
-| NODEPATH | Path to local node modules |  |
-| SHOUTRRR_URL | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://nicholas-fedor.github.io/shoutrrr/) | |
-
-### Scan settings
-| Variable  | Description | Default |
-| --------  | ----------- | ------- |
-| IFACES | Interfaces to scan. Could be one or more, separated by space. See [docs/VLAN_ARP_SCAN.md](https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md). | |
-| TIMEOUT | Time between scans (seconds) | 120 |
-| ARP_ARGS | Arguments for `arp-scan`. Enable `debug` log level to see resulting command. (Example: `-r 1`). See [docs/VLAN_ARP_SCAN.md](https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md). | |
-| ARP_STRS ARP_STRS_JOINED | See [docs/VLAN_ARP_SCAN.md](https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md). | |
-| LOG_LEVEL | Log level: `debug`, `info`, `warn` or `error` | info |
-| TRIM_HIST | Remove history after (hours) | 48 |
-| HIST_IN_DB | DEPRECATED since 2.1.3. Now History is always stored in DB. Use TRIM_HIST to reduce DB size |  |
-| USE_DB | Either `sqlite` or `postgres` | sqlite |
-| PG_CONNECT | Address to connect to PostgreSQL. (Example: `postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable`). Full list of URL parameters [here](https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters) | |
-
-### InfluxDB2 config
-This config matches Grafana's config for InfluxDB data source
-
-| Variable  | Description | Default | Example |
-| --------  | ----------- | ------- | ------- |
-| INFLUX_ENABLE | Enable export to InfluxDB2 | false | true |
-| INFLUX_SKIP_TLS | Skip TLS Verify | false | true |
-| INFLUX_ADDR | Address:port of InfluxDB2 server | | https://192.168.2.3:8086/ |
-| INFLUX_BUCKET | InfluxDB2 bucket | | test |
-| INFLUX_ORG | InfluxDB2 org | | home |
-| INFLUX_TOKEN | Secret token, generated by InfluxDB2 | | |
-
-### Prometheus config
-This config configures the Prometheus data source
-
-| Variable  | Description | Default | Example |
-| --------  | ----------- | ------- | ------- |
-| PROMETHEUS_ENABLE | Enable the Prometheus `/metrics` endpoint | false | true |
-
-</details> 
-
-## Config file
-
-<details>
-  <summary>Expand</summary>
-
-Config file name is `config_v2.yaml`. Example:
-
-```yaml
-arp_args: ""
-color: dark
-host: 0.0.0.0
-ifaces: enp4s0
-influx_addr: ""
-influx_bucket: ""
-influx_enable: false
-influx_org: ""
-influx_skip_tls: false
-influx_token: ""
-log_level: info
-nodepath: ""
-pg_connect: ""
-port: "8840"
-prometheus_enable: false
-shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
-theme: sand
-timeout: 60
-trim_hist: 48
-use_db: sqlite
+```bash
+git clone --branch fa-ir --single-branch https://github.com/AminAskariX/WatchYourLAN.git
+cd WatchYourLAN
+ip link
+export IFACES="eth0" # نام رابط واقعی و مجاز خود را جایگزین کنید
+docker compose -f docker-compose.fa.yml up -d --build
 ```
 
-</details> 
+رابط وب: [http://localhost:8840](http://localhost:8840)
 
-## Options
+کانتینر از شبکه host برای ARP استفاده می‌کند و پیش‌فرض نسخه فارسی برای رابط وب فقط `127.0.0.1` است. این روش برای میزبان Linux در نظر گرفته شده است. فقط شبکه‌ای را اسکن کنید که مجوز مدیریت آن را دارید.
 
-<details>
-  <summary>Expand</summary>
+> [!WARNING]
+> WatchYourLAN احراز هویت داخلی ندارد. اگر HOST را تغییر می‌دهید، پورت را به اینترنت عمومی باز نکنید؛ فایروال، TLS و Reverse Proxy احراز هویت‌دار را قبل از دسترسی از راه دور تنظیم کنید. از داده‌های قبلی و تنظیمات پشتیبان تهیه کنید؛ Volume جدید را ابتدا در محیط آزمایشی به کار ببرید.
 
-| Key  | Description | Default | 
-| --------  | ----------- | ------- | 
-| -d | Path to config dir | /data/WatchYourLAN | 
-| -n | Path to node modules (see below) | |
+## ⚙️ تنظیمات پایه
 
-</details> 
+| متغیر | کاربرد | پیش‌فرض Compose فارسی |
+| --- | --- | --- |
+| IFACES | رابط‌های مجاز با فاصله | الزامی |
+| TZ | منطقه زمانی سرور | Asia/Tehran |
+| HOST | نشانی شنود | 127.0.0.1 |
+| PORT | پورت وب | 8840 |
+| COLOR | روشن یا تیره | dark |
+| THEME | نام پوسته | sand |
 
-## Local network only
-<details>
-  <summary>Expand</summary>
+پارامترهای پیشرفته و ذخیره‌سازی در [راهنمای فارسی](GUIDE_FA.md) و [README انگلیسی](README_EN.md) توضیح داده شده‌اند. تنظیمات در `config_v2.yaml` و پایگاه داده در مسیر ماندگار `/data/WatchYourLAN` قرار می‌گیرند.
 
-By default, this app pulls themes, icons and fonts from the internet. But, in some cases, it may be useful to have an independent from global network setup. I created a separate [image](https://github.com/aceberg/my-dockerfiles/tree/main/node-bootstrap) with all necessary modules and fonts.
-Run with Docker:
-```sh
-docker run --name node-bootstrap          \
-    -p 8850:8850                          \
-    aceberg/node-bootstrap
+## 📅 تاریخ شمسی و انتخاب زبان
+
+نمونه: `2026-12-06 00:01:02` ← **۱۴۰۵/۰۹/۱۵، ۰۰:۰۱:۰۲**
+
+از سربرگ فارسی یا English را انتخاب کنید. ترجیح در مرورگر ذخیره می‌شود. تاریخ متنی سرور بدون تبدیل منطقه زمانی دوباره، فقط از تقویم میلادی به شمسی نمایش داده می‌شود. API، مرتب‌سازی، دیتابیس و ورودی تاریخ جست‌وجوی روز همچنان میلادی هستند؛ کنار ورودی، تاریخ شمسی همان روز نمایش داده می‌شود.
+
+## 🧪 توسعه و ساخت
+
+Node.js 22 (با امکان حذف نوع‌های TypeScript) و Go طبق `backend/go.mod`:
+
+```bash
+cd frontend
+npm ci
+node --experimental-strip-types --test tests/*.test.mjs
+make all
+cd ../backend
+CGO_ENABLED=0 go test ./...
+CGO_ENABLED=0 go build -o WatchYourLAN ./cmd/WatchYourLAN
 ```
-```sh
-docker run --name wyl \
-	-e "IFACES=$YOURIFACE" \
-	-e "TZ=$YOURTIMEZONE" \
-	--network="host" \
-	-v $DOCKERDATAPATH/wyl:/data/WatchYourLAN \
-    aceberg/watchyourlan -n "http://$YOUR_IP:8850"
-```
-Or use [docker-compose](docker-compose.yml)
 
-</details> 
+مرحله `make all` ضروری است: فایل‌های کامپایل‌شده جدید را در پوشه embed بک‌اند قرار می‌دهد. Dockerfile نیز این مرحله را مستقل انجام می‌دهد. فایل‌های خروجی قدیمی در سورس upstream به‌تنهایی نسخه فارسی نیستند.
 
-## API & Integrations
+## 📚 مستندات
 
-<details>
-  <summary>Expand</summary>
+- [راهنمای نصب، امنیت و تنظیمات](GUIDE_FA.md)
+- [پرسش‌های متداول فارسی](FAQ_FA.md)
+- [تاریخچه تغییرات فارسی](CHANGELOG_FA.md)
+- [API رسمی](docs/API.md) و [VLAN / ARP](docs/VLAN_ARP_SCAN.md) — انگلیسی
 
-### API
-Moved to [docs/API.md](https://github.com/aceberg/WatchYourLAN/blob/main/docs/API.md)
+## 🤝 مشارکت و حقوق نشر
 
-### Integrations
-- [ArchLinux (AUR)](https://aur.archlinux.org/packages/watch-your-lan) by `gilcu3`
-- [Python API client](https://github.com/drwahl/py-watchyourlanclient) by [drwahl](https://github.com/drwahl)
-- [Umbrel](https://apps.umbrel.com/app/watch-your-lan) by [Jasper](https://github.com/ceramicwhite)
-- [YunoHost](https://apps.yunohost.org/app/watchyourlan)
-</details> 
+این Fork مستقل و آزمایشی است؛ انتشار رسمی upstream یا تصویر عمومی Docker نیست. مجوز [MIT](LICENSE) و اعتبار پروژه اصلی [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN) حفظ شده است. برای حمایت از توسعه اصلی، [صفحه حمایت مالی توسعه‌دهنده](https://github.com/aceberg#donate) را ببینید.
 
-## Thanks
-<details>
-  <summary>Expand</summary>
-
-- All go packages listed in [dependencies](https://github.com/aceberg/WatchYourLAN/network/dependencies)
-- Favicon and logo: [Access point icons created by Freepik - Flaticon](https://www.flaticon.com/free-icons/access-point)
-- [Bootstrap](https://getbootstrap.com/)
-- Themes: [Free themes for Bootstrap](https://bootswatch.com)
-
-</details> 
+**فارسی‌سازی و توسعه نسخه فارسی: م. امین عسکری | [AminAskariX.ir](https://aminaskarix.ir)**
