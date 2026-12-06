@@ -49,3 +49,19 @@ jobs:
           go build -o /tmp/WatchYourLAN ./cmd/WatchYourLAN
       - name: Build local Docker image
         run: docker build -t watchyourlan-fa:ci .
+
+      - name: Browser smoke with mock API (no network scan)
+        working-directory: frontend
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node tests/serve-built.mjs > /tmp/wyl-browser-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node tests/browser-smoke.mjs
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: watchyourlan-fa-browser
+          path: frontend/screenshots
+          if-no-files-found: ignore
