@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, For } from "solid-js";
 import { Host } from "../../functions/exports";
 import { sortByAnyField } from "../../functions/sort";
@@ -30,13 +31,13 @@ function TableHead() {
         <For each={["Name", "Iface", "IP", "MAC", "Hardware", "Date", "Known", "On"]}>{(key) =>
           <th 
             style={key === sortField() ? "color: var(--bs-primary);" : ''}
-          >{key} <i
+          >{t(key as import("../../functions/i18n").Label)} <i
             class="bi bi-sort-down-alt my-btn"
             onClick={[handleSort, key]}
-            title={"Sort by " + key}
+            title={t("Sort by") + " " + t(key as import("../../functions/i18n").Label)}
           ></i></th>
         }</For>
-        <th style="width: 2em;" title="Edit"><i class="bi bi-pencil-fill"></i></th>
+        <th style="width: 2em;" title={t("Edit")}><i class="bi bi-pencil-fill"></i></th>
       </tr>
     </thead>
   )

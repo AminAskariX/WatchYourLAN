@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { searchFunc } from "../functions/search";
 
 function Search() {
@@ -7,7 +8,7 @@ function Search() {
   };
 
   return (
-    <input onInput={e => handleSearch(e.target.value)} class="form-control" placeholder="Search" style="max-width: 10em;" title="Search"></input>
+    <input onInput={e => handleSearch(e.target.value)} class="form-control" placeholder={t("Search")} style="max-width: 10em;" title={t("Search")}></input>
   )
 }
 

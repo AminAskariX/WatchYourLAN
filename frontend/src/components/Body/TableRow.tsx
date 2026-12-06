@@ -1,3 +1,4 @@
+import { t, formatDate } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { apiEditHost } from "../../functions/api";
@@ -47,15 +48,15 @@ function TableRow(_props: any) {
           when={editNames()}
           fallback={name()}
         >
-          <input type="text" class="form-control" value={name()}
+          <input type="text" class="form-control" dir="auto" value={name()}
             onInput={e => handleInput(e.target.value)}></input>
         </Show>
       </td>
-      <td>{_props.host.Iface}</td>
-      <td><a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a></td>
-      <td>{_props.host.Mac}</td>
+      <td><bdi dir="ltr">{_props.host.Iface}</bdi></td>
+      <td><a href={"http://" + _props.host.IP} target="_blank" rel="noopener noreferrer" dir="ltr">{_props.host.IP}</a></td>
+      <td><bdi dir="ltr">{_props.host.Mac}</bdi></td>
       <td title={_props.host.Hw}>{_props.host.Hw.slice(0,12)+".."}</td>
-      <td>{_props.host.Date}</td>
+      <td>{formatDate(_props.host.Date)}</td>
       <td>
         <div class="form-check form-switch">
           <input class="form-check-input" type="checkbox" checked={known}
@@ -68,7 +69,7 @@ function TableRow(_props: any) {
           when={editNames()}
           fallback={
           <a href={"/host/" + _props.host.ID}>
-            <i class="bi bi-three-dots-vertical my-btn p-2" title="More"></i>
+            <i class="bi bi-three-dots-vertical my-btn p-2" title={t("More")}></i>
           </a>}
         >
           <input

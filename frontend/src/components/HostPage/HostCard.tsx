@@ -1,3 +1,4 @@
+import { t, formatDate } from "../../functions/i18n";
 import { apiDelHost, apiEditHost, apiWOL } from "../../functions/api";
 
 import { debounce } from "@solid-primitives/scheduled"; 
@@ -27,6 +28,7 @@ function HostCard(_props: any) {
 
   const handleDel = async () => {
     
+    if (!window.confirm(t("Confirm delete"))) return;
     await apiDelHost(_props.host.ID);
     window.location.href = '/';
   };
@@ -43,44 +45,44 @@ function HostCard(_props: any) {
         <table class="table table-striped table-hover">
           <tbody>
           <tr>
-            <td>ID</td>
+            <td>{t("ID")}</td>
             <td>{_props.host.ID}</td>
           </tr>
           <tr>
-            <td>Name</td>
+            <td>{t("Name")}</td>
             <td>
-            <input type="text" class="form-control" value={_props.host.Name}
+            <input type="text" class="form-control" dir="auto" value={_props.host.Name}
               onInput={e => handleInput(e.target.value)}></input>
             </td>
           </tr>
           <tr>
-            <td>DNS name</td>
-            <td>{_props.host.DNS}</td>
+            <td>{t("DNS name")}</td>
+            <td><bdi dir="ltr">{_props.host.DNS}</bdi></td>
           </tr>
           <tr>
-            <td>Iface</td>
-            <td>{_props.host.Iface}</td>
+            <td>{t("Iface")}</td>
+            <td><bdi dir="ltr">{_props.host.Iface}</bdi></td>
           </tr>
           <tr>
-            <td>IP</td>
+            <td>{t("IP")}</td>
             <td>
-              <a href={"http://" + _props.host.IP} target="_blank">{_props.host.IP}</a>
+              <a href={"http://" + _props.host.IP} target="_blank" rel="noopener noreferrer" dir="ltr">{_props.host.IP}</a>
             </td>
           </tr>
           <tr>
-            <td>MAC</td>
-            <td>{_props.host.Mac}</td>
+            <td>{t("MAC")}</td>
+            <td><bdi dir="ltr">{_props.host.Mac}</bdi></td>
           </tr>
           <tr>
-            <td>Hardware</td>
+            <td>{t("Hardware")}</td>
             <td>{_props.host.Hw}</td>
           </tr>
           <tr>
-            <td>Date</td>
-            <td>{_props.host.Date}</td>
+            <td>{t("Date")}</td>
+            <td>{formatDate(_props.host.Date)}</td>
           </tr>
           <tr>
-            <td>Known</td>
+            <td>{t("Known")}</td>
             <td>
               <div class="form-check form-switch">
                 <input class="form-check-input" type="checkbox" 
@@ -94,18 +96,18 @@ function HostCard(_props: any) {
             </td>
           </tr>
           <tr>
-            <td>Online</td>
+            <td>{t("Online")}</td>
             <td>{_props.host.Now == 1
                   ? <i class="bi bi-check-circle-fill" style="color:var(--bs-success);"></i>
                   : <i class="bi bi-circle-fill" style="color:var(--bs-gray-500);"></i>
                 }
                 &nbsp;&nbsp;&nbsp;
-                <button type="button" onClick={handleWOL} class="btn btn-outline-success">Wake-on-LAN</button>
+                <button type="button" onClick={handleWOL} class="btn btn-outline-success">{t("Wake-on-LAN")}</button>
             </td>
           </tr>
           </tbody>
         </table>
-        <button type="button" onClick={handleDel} class="btn btn-outline-danger">Delete host</button>
+        <button type="button" onClick={handleDel} class="btn btn-outline-danger">{t("Delete host")}</button>
       </div>
     </div>
   )

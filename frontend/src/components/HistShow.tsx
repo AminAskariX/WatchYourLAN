@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { setShow, show } from "../functions/exports";
 
 function HistShow(_props: any) {
@@ -10,7 +11,7 @@ function HistShow(_props: any) {
   };
 
   return (
-    <input class="form-control" onInput={e => handleSaveShow(e.target.value)} placeholder="Show elements" title="Nomber of elements to show" style="max-width: 10em;"></input>
+    <input class="form-control" onInput={e => handleSaveShow(e.target.value)} placeholder={t("Show elements")} title={t("Number of elements to show")} style="max-width: 10em;"></input>
   )
 }
 

@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, For } from "solid-js";
 import { apiPortScan } from "../../functions/api";
 
@@ -47,19 +48,19 @@ function Ping(_props: any) {
 
   return (
     <div class="card border-primary">
-      <div class="card-header">Port Scan</div>
+      <div class="card-header">{t("Port Scan")}</div>
       <div class="card-body">
         <form class="input-group">
-          <input type="text" class="form-control" placeholder="1"
+          <input type="text" class="form-control" placeholder="1" aria-label={t("Start port")} dir="ltr" inputmode="numeric"
             onInput={e => setBegin(e.target.value)}></input>
-          <input type="text" class="form-control" placeholder="65535"
+          <input type="text" class="form-control" placeholder="65535" aria-label={t("End port")} dir="ltr" inputmode="numeric"
             onInput={e => setEnd(e.target.value)}></input>
-          <button type="button" onClick={handleScan} class="btn btn-primary">Scan</button>
+          <button type="button" onClick={handleScan} class="btn btn-primary">{t("Scan")}</button>
         </form>
         {curPort() != ""
         ? <div class="d-flex justify-content-between mt-2">
-            <button type="button" onClick={handleStop} class="btn btn-warning">Stop/Continue</button>
-            <div>Scanning port: {curPort()}</div>
+            <button type="button" onClick={handleStop} class="btn btn-warning">{t("Stop/Continue")}</button>
+            <div>{t("Scanning port")}: <bdi dir="ltr">{curPort()}</bdi></div>
           </div>
         : <></>
         }

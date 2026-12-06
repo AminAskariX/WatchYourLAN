@@ -1,3 +1,4 @@
+import { t, locale, selectLocale } from "../functions/i18n";
 import { createSignal } from "solid-js";
 import { appConfig, setAppConfig } from "../functions/exports";
 import { apiGetConfig } from "../functions/api";
@@ -35,22 +36,30 @@ function Header() {
     <nav class="navbar navbar-expand-md navbar-dark bg-primary">
       <div class="container-lg">
         <a class="navbar-brand" href="/">
-          <img src="/fs/public/favicon.png" style="width: 2em"/>
+          <img src="/fs/public/favicon.png" alt="WatchYourLAN" style="width: 2em"/>
         </a>
         <ul class="navbar-nav me-auto mb-2 mb-md-0">
           <li class="nav-item">
-            <a class="nav-link active" href="/" title="Home">Home</a>
+            <a class="nav-link active" href="/" title={t("Home")}>{t("Home")}</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" href="/config/" title="Config">Config</a>
+            <a class="nav-link active" href="/config/" title={t("Config")}>{t("Config")}</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" href="/history/" title="History">History</a>
+            <a class="nav-link active" href="/history/" title={t("History")}>{t("History")}</a>
           </li>
         </ul>
+        <div class="d-flex align-items-center gap-2">
+          <label for="wyl-language" class="visually-hidden">{t("Language")}</label>
+          <select id="wyl-language" class="form-select form-select-sm w-auto" value={locale}
+            onChange={e => selectLocale(e.currentTarget.value === "en" ? "en" : "fa")}>
+            <option value="fa">فارسی</option>
+            <option value="en">English</option>
+          </select>
+        </div>
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link active fs-3 ms-md-2" target="_blank" href="https://github.com/aceberg/WatchYourLAN" title="Github"><i class="bi bi-github"></i></a>
+            <a class="nav-link active fs-3 ms-md-2" target="_blank" href="https://github.com/aceberg/WatchYourLAN" title={t("Github")}><i class="bi bi-github"></i></a>
           </li>
         </ul>
       </div>

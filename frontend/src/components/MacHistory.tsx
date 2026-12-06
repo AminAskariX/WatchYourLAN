@@ -1,3 +1,4 @@
+import { t, formatDate } from "../functions/i18n";
 import { For, onCleanup, onMount, Show } from "solid-js";
 import { getHistoryForMac } from "../functions/history";
 import { Host, show } from "../functions/exports";
@@ -27,7 +28,7 @@ function MacHistory(_props: any) {
       <Show
         when={index() < show()}
       >
-        <i title={"Date:"+h.Date+"\nIface:"+h.Iface+"\nIP:"+h.IP+"\nKnown:"+h.Known} 
+        <i title={t("Date")+": "+formatDate(h.Date)+"\n"+t("Iface")+": "+h.Iface+"\nIP: "+h.IP+"\n"+t("Known")+": "+t(h.Known === 1 ? "Known" : "Unknown")} 
         class={h.Now === 0?"my-box-off":"my-box-on"}></i>
       </Show>
     }</For>
