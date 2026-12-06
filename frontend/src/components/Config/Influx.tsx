@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { apiPath } from "../../functions/api"
 import { appConfig } from "../../functions/exports"
 
@@ -5,12 +6,12 @@ function Influx() {
 
   return (
     <div class="card border-primary">
-          <div class="card-header">InfluxDB2 config</div>
+          <div class="card-header">{t("InfluxDB2 config")}</div>
           <div class="card-body table-responsive">
             <form action={apiPath + '/api/config_influx/'} method="post">
               <table class="table table-borderless"><tbody>
                 <tr>
-                  <td>Enable</td>
+                  <td>{t("Enable")}</td>
                   <td>
                     <div class="form-check form-switch">
                       {appConfig().InfluxEnable
@@ -21,23 +22,23 @@ function Influx() {
                   </td>
                 </tr>
                 <tr>
-                  <td>Address</td>
+                  <td>{t("Address")}</td>
                   <td><input name="addr" type="text" class="form-control" value={appConfig().InfluxAddr}></input></td>
                 </tr>
                 <tr>
-                  <td>Token</td>
+                  <td>{t("Token")}</td>
                   <td><input name="token" type="text" class="form-control" value={appConfig().InfluxToken}></input></td>
                 </tr>
                 <tr>
-                  <td>Org</td>
+                  <td>{t("Org")}</td>
                   <td><input name="org" type="text" class="form-control" value={appConfig().InfluxOrg}></input></td>
                 </tr>
                 <tr>
-                  <td>Bucket</td>
+                  <td>{t("Bucket")}</td>
                   <td><input name="bucket" type="text" class="form-control" value={appConfig().InfluxBucket}></input></td>
                 </tr>
                 <tr>
-                  <td>Skip TLS verify</td>
+                  <td>{t("Skip TLS verify")}</td>
                   <td>
                     <div class="form-check form-switch">
                       {appConfig().InfluxSkipTLS
@@ -48,7 +49,7 @@ function Influx() {
                   </td>
                 </tr>
                 <tr>
-                  <td><button type="submit" class="btn btn-primary">Save</button></td>
+                  <td><button type="submit" class="btn btn-primary">{t("Save")}</button></td>
                   <td></td>
                 </tr>
               </tbody></table>

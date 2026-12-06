@@ -31,3 +31,18 @@
 .my-box-on:hover, .my-box-off:hover {
     background-color: #0000001a;
 }
+/* Adapt upstream LTR Bootstrap themes without changing network data. */
+html[dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; text-align: start; }
+[dir="rtl"] .navbar-nav.me-auto { margin-left: auto !important; margin-right: 0 !important; }
+[dir="rtl"] .form-check { padding-right: 1.5em; padding-left: 0; }
+[dir="rtl"] .form-check .form-check-input { float: right; margin-right: -1.5em; margin-left: 0; }
+[dir="rtl"] .form-switch { padding-right: 2.5em; padding-left: 0; }
+[dir="rtl"] .form-switch .form-check-input { margin-right: -2.5em; margin-left: 0; }
+[dir="rtl"] .input-group { direction: ltr; }
+[dir="rtl"] .input-group > * { direction: rtl; }
+[dir="rtl"] .input-group > input[dir="ltr"] { direction: ltr; }
+[dir="rtl"] input[name="host"], [dir="rtl"] input[name="port"], [dir="rtl"] input[name="node"],
+[dir="rtl"] input[name="ifaces"], [dir="rtl"] input[name="arpargs"], [dir="rtl"] input[name="arpstrs"],
+[dir="rtl"] input[name="addr"], [dir="rtl"] input[name="token"], [dir="rtl"] textarea[name="shout"],
+[dir="rtl"] textarea[name="pgconnect"] { direction: ltr; text-align: left; }
+[dir="rtl"] bdi[dir="ltr"], [dir="rtl"] a[dir="ltr"] { unicode-bidi: isolate; }

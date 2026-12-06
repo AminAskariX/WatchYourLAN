@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { For, Show } from "solid-js"
 import { appConfig } from "../../functions/exports"
 import { apiPath } from "../../functions/api"
@@ -6,24 +7,24 @@ function Scan() {
 
   return (
     <div class="card border-primary">
-      <div class="card-header">Scan settings</div>
+      <div class="card-header">{t("Scan settings")}</div>
       <div class="card-body table-responsive">
         <form action={apiPath + '/api/config_settings/'} method="post">
           <table class="table table-borderless"><tbody>
             <tr>
-              <td>Interfaces</td>
+              <td>{t("Interfaces")}</td>
               <td><input name="ifaces" type="text" class="form-control" value={appConfig().Ifaces}></input></td>
             </tr>
             <tr>
-              <td>Timeout (seconds)</td>
+              <td>{t("Timeout (seconds)")}</td>
               <td><input name="timeout" type="number" class="form-control" value={appConfig().Timeout}></input></td>
             </tr>
             <tr>
-              <td>Args for arp-scan</td>
+              <td>{t("Args for arp-scan")}</td>
               <td><input name="arpargs" type="text" class="form-control" value={appConfig().ArpArgs}></input></td>
             </tr>
             <tr>
-              <td>Arp Strings</td>
+              <td>{t("Arp Strings")}</td>
               <td>
                 <For each={appConfig().ArpStrs}>{arpStr =>
                   <input name="arpstrs" type="text" class="form-control" value={arpStr}></input>
@@ -32,7 +33,7 @@ function Scan() {
               </td>
             </tr>
             <tr>
-              <td>Log level</td>
+              <td>{t("Log level")}</td>
               <td><select name="log" class="form-select">
               <For each={["debug","info","warn","error"]}>{level =>
                 <Show
@@ -45,11 +46,11 @@ function Scan() {
               </select></td>
             </tr>
             <tr>
-              <td>Trim History (hours)</td>
+              <td>{t("Trim History (hours)")}</td>
               <td><input name="trim" type="number" class="form-control" value={appConfig().TrimHist}></input></td>
             </tr>
             <tr>
-              <td>Use DB</td>
+              <td>{t("Use DB")}</td>
               <td><select name="usedb" class="form-select">
                 <Show
                   when={appConfig().UseDB == "sqlite"}
@@ -64,14 +65,14 @@ function Scan() {
               </select></td>
             </tr>
             <tr>
-              <td>PG Connect URL</td>
+              <td>{t("PG Connect URL")}</td>
               <td>
                 <textarea name="pgconnect" class="form-control" style="width: 100%;" rows="3" wrap="soft">{appConfig().PGConnect}</textarea>
               </td>
             </tr>
             <tr>
-              <td><button type="submit" class="btn btn-primary">Save</button></td>
-              <td class="text-muted">*Pressing <b>Save</b> button will trigger rescan</td>
+              <td><button type="submit" class="btn btn-primary">{t("Save")}</button></td>
+              <td class="text-muted">{t("Saving triggers a rescan")}</td>
             </tr>
             </tbody></table>
         </form>

@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { For, Show } from "solid-js";
 import { apiPath, apiTestNotify } from "../../functions/api"
 import { appConfig } from "../../functions/exports"
@@ -12,21 +13,21 @@ function Basic() {
 
   return (
     <div class="card border-primary">
-      <div class="card-header">Basic config</div>
+      <div class="card-header">{t("Basic config")}</div>
       <div class="card-body table-responsive">
         <form action={apiPath + '/api/config/'} method="post">
           <table class="table table-borderless">
           <tbody>
             <tr>
-              <td>Host</td>
+              <td>{t("Host")}</td>
               <td><input name="host" type="text" class="form-control" value={appConfig().Host}></input></td>
             </tr>
             <tr>
-              <td>Port</td>
+              <td>{t("Port")}</td>
               <td><input name="port" type="text" class="form-control" value={appConfig().Port}></input></td>
             </tr>
             <tr>
-              <td>Theme</td>
+              <td>{t("Theme")}</td>
               <td>
                 <select name="theme" class="form-select">
                 <For each={themes}>{theme =>
@@ -41,35 +42,35 @@ function Basic() {
               </td>
             </tr>
             <tr>
-               <td>Color mode</td>
+               <td>{t("Color mode")}</td>
                <td>
                 <select name="color" class="form-select">
                 <Show
                   when={appConfig().Color == "dark"}
                   fallback={<>
-                    <option value="dark">dark</option>
-                    <option value="light" selected>light</option>
+                    <option value="dark">{t("dark")}</option>
+                    <option value="light" selected>{t("light")}</option>
                   </>}
                 >
-                  <option value="dark" selected>dark</option>
-                  <option value="light">light</option>
+                  <option value="dark" selected>{t("dark")}</option>
+                  <option value="light">{t("light")}</option>
                 </Show>
                 </select>
                </td>
             </tr>
             <tr>
-              <td>Local node-bootstrap URL</td>
+              <td>{t("Local node-bootstrap URL")}</td>
               <td><input name="node" type="text" class="form-control" value={appConfig().NodePath}></input></td>
             </tr>
             <tr>
-              <td>Shoutrrr URL</td>
+              <td>{t("Shoutrrr URL")}</td>
               <td>
                 <textarea name="shout" class="form-control" style="width: 100%;" rows="3" wrap="soft">{appConfig().ShoutURL}</textarea>
               </td>
             </tr>
             <tr>
-              <td><button type="submit" class="btn btn-primary">Save</button></td>
-              <td><button onClick={handleTestNotify} type="button" style="float: right;" class="btn btn-info">Test notification</button></td>
+              <td><button type="submit" class="btn btn-primary">{t("Save")}</button></td>
+              <td><button onClick={handleTestNotify} type="button" style="float: right;" class="btn btn-info">{t("Test notification")}</button></td>
               <td></td>
             </tr>
           </tbody>

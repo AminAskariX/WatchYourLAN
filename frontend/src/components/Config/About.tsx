@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, onMount } from "solid-js";
 import { apiGetVersion } from "../../functions/api"
 
@@ -15,45 +16,45 @@ function About() {
   return (
     <div class="card border-primary">
       <div class="card-header">
-        About (<a href={link()} target="_blank">{version()}</a>)
+        {t("About")} (<a href={link()} target="_blank">{version()}</a>)
       </div>
       <div class="card-body table-responsive">
         <table class="table table-striped"><tbody>
           <tr>
-            <td><b>Swagger API docs</b></td>
+            <td><b>{t("Swagger API docs")}</b></td>
             <td><a href="/swagger/index.html" target="_blank">/swagger/index.html</a></td>
           </tr>
           <tr>
-            <td><b>Local node-bootstrap URL</b></td>
-            <td>local themes and fonts (optional). If empty, the app will pull everything from <code>cdn</code></td>
+            <td><b>{t("Local node-bootstrap URL")}</b></td>
+            <td>{t("Local themes help")}</td>
           </tr>
           <tr>
-            <td><b>Shoutrrr URL</b></td>
-            <td>provides notifications to Discord, Email, Gotify, Telegram and other services. <a href="https://shoutrrr.nickfedor.com/services/overview/" target="_blank">Link to documentation</a></td>
+            <td><b>{t("Shoutrrr URL")}</b></td>
+            <td>{t("Notification help")} <a href="https://shoutrrr.nickfedor.com/services/overview/" target="_blank">{t("Link to documentation")}</a></td>
           </tr>
           <tr>
-            <td><b>Interfaces</b></td>
-            <td>one or more, space separated</td>
+            <td><b>{t("Interfaces")}</b></td>
+            <td>{t("Interface help")}</td>
           </tr>
           <tr>
-            <td><b>Timeout (seconds)</b></td>
-            <td>time between scans</td>
+            <td><b>{t("Timeout (seconds)")}</b></td>
+            <td>{t("Scan interval help")}</td>
           </tr>
           <tr>
-            <td><b>Args for arp-scan</b></td>
-            <td>pass your own arguments to <code>arp-scan</code>. Enable <b>debug</b> log level to see resulting command. (Example: <code>-r 1</code>). See <a href="https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank">docs</a> for more</td>
+            <td><b>{t("Args for arp-scan")}</b></td>
+            <td>{t("ARP args help")} <a href="https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank">{t("More documentation")}</a></td>
           </tr>
           <tr>
-            <td><b>Arp Strings</b></td>
-            <td>can setup scans for <code>vlans</code>, <code>docker0</code> and etcetera. See <a href="https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank">docs</a> for more</td>
+            <td><b>{t("Arp Strings")}</b></td>
+            <td>{t("ARP strings help")} <a href="https://github.com/aceberg/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank">{t("More documentation")}</a></td>
           </tr>
           <tr>
-            <td><b>Trim History</b></td>
-            <td>remove history after (hours)</td>
+            <td><b>{t("Trim History")}</b></td>
+            <td>{t("Trim help")}</td>
           </tr>
           <tr>
-            <td><b>PG Connect URL</b></td>
-            <td>address to connect to PostgreSQL DB. (Example: <code>postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable</code>). Full list of URL parameters <a href="https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters" target="_blank">here</a></td>
+            <td><b>{t("PG Connect URL")}</b></td>
+            <td>{t("Postgres help")} <a href="https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters" target="_blank">{t("here")}</a></td>
           </tr>
         </tbody></table>
       </div>
